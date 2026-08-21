@@ -33,3 +33,7 @@ export GOPATH=$HOME/go
 export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
 
 export GITHUB_TOKEN=$(gh auth token)
+
+# Claude workspace shell integration (temporal checks + ops banner on terminal open)
+source ~/claude-workspace/scripts/shell-integration.sh
+export CLAUDE_CODE_ENABLE_TODO_TOOLS=1
