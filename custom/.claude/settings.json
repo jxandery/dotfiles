@@ -2,63 +2,178 @@
   "cleanupPeriodDays": 3650,
   "permissions": {
     "allow": [
-      "Bash(echo:*)",
-      "Bash(ls:*)",
-      "Bash(wc:*)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/bump-version.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/checkpoint-engine.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-adrs.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-agent-domains.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-ci-orphan-allowlist.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-commit-requirements.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-constraints.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-discovery-expiration.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-discovery.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-docs-structure.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-improvement-log-entry.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-observations.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-plans.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-project-tier.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-proposals.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-schema-paths.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-state.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-table-alignment.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/validate-workspace.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/workflow-log-append.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/workflow-log-validate.sh *)",
+      "Bash(DISCOVERY_DOC=\"/Users/jackyeh/claude-workspace-worktrees/:*)",
+      "Bash(PROPOSAL_DOC=\"/Users/jackyeh/claude-workspace-worktrees/:*)",
       "Bash(cat:*)",
-      "Bash(head:*)",
-      "Bash(tail:*)",
-      "Bash(mkdir:*)",
-      "Bash(jq:*)",
-      "Bash(grep:*)",
-      "Bash(sort:*)",
-      "Bash(uniq:*)",
-      "Bash(sed:*)",
       "Bash(date:*)",
-      "Bash(test:*)",
-      "Bash(shellcheck:*)",
-      "Bash(git add:*)",
-      "Bash(git commit:*)",
-      "Bash(git stash:*)",
-      "Bash(git status:*)",
-      "Bash(git log:*)",
-      "Bash(git diff:*)",
-      "Bash(git show:*)",
-      "Bash(git rev-parse:*)",
-      "Bash(git show-ref:*)",
-      "Bash(git branch:*)",
-      "Bash(git worktree list:*)",
-      "Bash(git ls-files:*)",
+      "Bash(echo:*)",
+      "Bash(git branch --list:*)",
+      "Bash(git branch --show-current:*)",
       "Bash(git check-ignore:*)",
       "Bash(git checkout -b:*)",
-      "Bash(git fetch:*)",
-      "Bash(git push origin:*)",
-      "Bash(git -C:*)",
-      "Bash(/Users/jackyeh/claude-workspace/scripts/:*)",
-      "Bash(~/claude-workspace/scripts/:*)",
-      "Bash(scripts/ci-gate.sh:*)",
-      "Bash(for f in:*)",
-      "Bash(PROPOSAL_DOC=\"/Users/jackyeh/claude-workspace-worktrees/:*)",
-      "Bash(DISCOVERY_DOC=\"/Users/jackyeh/claude-workspace-worktrees/:*)",
+      "Bash(git diff:*)",
+      "Bash(git fetch)",
+      "Bash(git log:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git show-ref:*)",
+      "Bash(git show:*)",
+      "Bash(git stash list:*)",
+      "Bash(git stash push:*)",
+      "Bash(git stash show:*)",
+      "Bash(git status:*)",
+      "Bash(git worktree list:*)",
+      "Bash(grep:*)",
+      "Bash(head:*)",
+      "Bash(jq:*)",
+      "Bash(ls:*)",
       "Bash(mkdir -p /Users/jackyeh/.claude/review-data:*)",
-      "Bash(mkdir -p ~/.claude/review-data && cat >>:*)",
-      "Edit(/Users/jackyeh/.claude/review-data/**)",
-      "Read(/Users/jackyeh/claude-workspace/.workflow/*)",
-      "Read(/Users/jackyeh/claude-workspace-worktrees/*/.workflow/*)",
-      "Edit(.workflow/*)"
+      "Bash(mkdir:*)",
+      "Bash(shellcheck:*)",
+      "Bash(tail:*)",
+      "Bash(test:*)",
+      "Bash(wc:*)",
+      "Bash(~/claude-workspace/scripts/bump-version.sh *)",
+      "Bash(~/claude-workspace/scripts/checkpoint-engine.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-adrs.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-agent-domains.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-ci-orphan-allowlist.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-commit-requirements.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-constraints.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-discovery-expiration.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-discovery.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-docs-structure.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-improvement-log-entry.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-observations.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-plans.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-project-tier.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-proposals.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-schema-paths.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-state.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-table-alignment.sh *)",
+      "Bash(~/claude-workspace/scripts/validate-workspace.sh *)",
+      "Bash(~/claude-workspace/scripts/workflow-log-append.sh *)",
+      "Bash(~/claude-workspace/scripts/workflow-log-validate.sh *)",
+      "Edit(.workflow/*)",
+      "Edit(~/.claude/review-data/**)",
+      "Read(~/claude-workspace-worktrees/*/.workflow/*)",
+      "Read(~/claude-workspace/.workflow/*)",
+      "Bash(~/claude-workspace/scripts/outcome-group-segments.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/outcome-group-segments.sh *)",
+      "Bash(~/claude-workspace/scripts/outcome-group-status.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/outcome-group-status.sh *)",
+      "Bash(~/claude-workspace/scripts/outcome-group-suggestion-signal.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/outcome-group-suggestion-signal.sh *)",
+      "Bash(~/claude-workspace/scripts/successor-queue-ready.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/successor-queue-ready.sh *)",
+      "Bash(~/claude-workspace/scripts/successor-frontier-render.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/successor-frontier-render.sh *)",
+      "Bash(~/claude-workspace/scripts/chain-coverage.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/chain-coverage.sh *)",
+      "Bash(~/claude-workspace/scripts/ci-review-footprint.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/ci-review-footprint.sh *)",
+      "Bash(~/claude-workspace/scripts/detect-version-path.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/detect-version-path.sh *)",
+      "Bash(~/claude-workspace/scripts/quality-metrics-decision-durability.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/quality-metrics-decision-durability.sh *)",
+      "Bash(~/claude-workspace/scripts/workflow-state.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/workflow-state.sh *)",
+      "Bash(~/claude-workspace/scripts/quality-metrics-write.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/quality-metrics-write.sh *)",
+      "Bash(~/claude-workspace/scripts/bump-phase.sh *)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/bump-phase.sh *)",
+      "Bash(~/claude-workspace/scripts/check-claude-settings.sh)",
+      "Bash(/Users/jackyeh/claude-workspace/scripts/check-claude-settings.sh)",
+      "Bash(printf:*)",
+      "Bash(touch inbox/.familiarize-seen)",
+      "Bash(git rev-list:*)",
+      "Bash(git merge-base:*)",
+      "Bash(git fetch origin)",
+      "Bash(git fetch origin main)"
+    ],
+    "ask": [
+      "Bash(git branch -D:*)",
+      "Bash(git clean:*)",
+      "Bash(git push --force-with-lease:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push origin --force:*)",
+      "Bash(git push origin -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git reset:*)",
+      "Bash(git stash clear:*)",
+      "Bash(git stash drop:*)",
+      "Bash(mv:*)",
+      "Bash(rm:*)",
+      "Edit(~/**/.claude/git-hooks/**)",
+      "Edit(~/**/.claude/hooks/**)",
+      "Edit(~/**/.claude/settings*.json)",
+      "Edit(~/**/.git/hooks/**)",
+      "Edit(~/.claude/settings.json)"
+    ],
+    "deny": [
+      "Bash(./bin/rails credentials*)",
+      "Bash(bin/rails credentials*)",
+      "Bash(bundle exec rails credentials*)",
+      "Bash(rails credentials*)",
+      "Read(~/**/.env*)",
+      "Read(~/**/config/credentials/*.key)",
+      "Read(~/**/config/master.key)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.netrc)",
+      "Read(~/.ssh/**)",
+      "Bash(git fetch *--upl*)",
+      "Bash(git diff *--out*)",
+      "Bash(git log *--out*)",
+      "Bash(git show *--out*)",
+      "Bash(git rev-list *--out*)",
+      "Bash(git stash list *--out*)",
+      "Bash(git stash show *--out*)",
+      "Bash(git checkout -b * -*)"
     ]
   },
   "hooks": {
-    "UserPromptSubmit": [
+    "Notification": [
       {
+        "matcher": "idle_prompt",
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/jackyeh/.claude-sessions/scripts/log-prompt.sh"
-          },
+            "command": "osascript -e 'display notification \"Task complete\" with title \"Claude Code\"'; /Users/jackyeh/.claude/scripts/iterm-tab-color.sh green"
+          }
+        ]
+      },
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
           {
             "type": "command",
-            "command": "/Users/jackyeh/.claude/scripts/iterm-tab-color.sh reset"
+            "command": "/Users/jackyeh/.claude/scripts/iterm-tab-color.sh amber"
           }
         ]
       }
@@ -84,22 +199,16 @@
         ]
       }
     ],
-    "Notification": [
+    "UserPromptSubmit": [
       {
-        "matcher": "idle_prompt",
         "hooks": [
           {
             "type": "command",
-            "command": "osascript -e 'display notification \"Task complete\" with title \"Claude Code\"'; /Users/jackyeh/.claude/scripts/iterm-tab-color.sh green"
-          }
-        ]
-      },
-      {
-        "matcher": "permission_prompt",
-        "hooks": [
+            "command": "/Users/jackyeh/.claude-sessions/scripts/log-prompt.sh"
+          },
           {
             "type": "command",
-            "command": "/Users/jackyeh/.claude/scripts/iterm-tab-color.sh amber"
+            "command": "/Users/jackyeh/.claude/scripts/iterm-tab-color.sh reset"
           }
         ]
       }
@@ -110,7 +219,8 @@
     "command": "/Users/jackyeh/.claude/statusline.sh",
     "padding": 0
   },
-  "skipDangerousModePermissionPrompt": true,
+  "feedbackDrafts": "off",
+  "tui": "fullscreen",
   "feedbackSurveyState": {
     "lastShownTime": 1754147502924
   }

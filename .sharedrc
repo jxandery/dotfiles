@@ -47,7 +47,7 @@ alias kill4567='kill -9 $(lsof -i tcp:4567 -t)'
 alias kill9229='kill -9 $(lsof -i tcp:9229 -t)'
 
 alias ..='cd ..'
-alias mona='cd mona'
+alias mona='cd ~/mona'
 alias tac='cd tactical_agentic_coding'
 alias collab='cd claude-code-collab'
 alias sophie='cd sophie'
@@ -55,6 +55,9 @@ alias yehme='cd yehme'
 alias money='cd ~/projects/money-war-room/'
 alias workspace='cd ~/claude-workspace'
 alias worktrees='cd ~/claude-workspace-worktrees/'
+# run orchestrator flow when in a worktree
+alias orchestrate='cd ~/claude-workspace/scripts/orchestrate.sh'
+
 sophia() {
   local path
   path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/sophia\)$/\1/p')"
@@ -77,13 +80,16 @@ sophia() {
 ops() {
   local path
   path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/ops\)$/\1/p')"
+  if [[ -z "$path" ]]; then
+    path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/sophia-ops\)$/\1/p')"
+  fi
   if [[ -n "$path" ]]; then
     cd "$path"
   else
     local main_repo
     main_repo="$(git worktree list --porcelain 2>/dev/null | head -1 | sed 's/^worktree //')"
     if [[ -z "$main_repo" ]]; then
-      cd ~/claude-workspace-worktrees/ops
+      cd ~/claude-workspace-worktrees/sophia-ops
       return
     fi
     local target="${main_repo}-worktrees/ops"
@@ -96,13 +102,16 @@ ops() {
 quick() {
   local path
   path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/quick\)$/\1/p')"
+  if [[ -z "$path" ]]; then
+    path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/sophia-quick\)$/\1/p')"
+  fi
   if [[ -n "$path" ]]; then
     cd "$path"
   else
     local main_repo
     main_repo="$(git worktree list --porcelain 2>/dev/null | head -1 | sed 's/^worktree //')"
     if [[ -z "$main_repo" ]]; then
-      cd ~/claude-workspace-worktrees/quick
+      cd ~/claude-workspace-worktrees/sophia-quick
       return
     fi
     local target="${main_repo}-worktrees/quick"
@@ -115,13 +124,16 @@ quick() {
 overview() {
   local path
   path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/overview\)$/\1/p')"
+  if [[ -z "$path" ]]; then
+    path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/sophia-overview\)$/\1/p')"
+  fi
   if [[ -n "$path" ]]; then
     cd "$path"
   else
     local main_repo
     main_repo="$(git worktree list --porcelain 2>/dev/null | head -1 | sed 's/^worktree //')"
     if [[ -z "$main_repo" ]]; then
-      cd ~/claude-workspace-worktrees/overview
+      cd ~/claude-workspace-worktrees/sophia-overview
       return
     fi
     local target="${main_repo}-worktrees/overview"
