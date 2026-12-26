@@ -58,91 +58,6 @@ alias worktrees='cd ~/claude-workspace-worktrees/'
 # run orchestrator flow when in a worktree
 alias orchestrate='cd ~/claude-workspace/scripts/orchestrate.sh'
 
-sophia() {
-  local path
-  path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/sophia\)$/\1/p')"
-  if [[ -n "$path" ]]; then
-    cd "$path"
-  else
-    local main_repo
-    main_repo="$(git worktree list --porcelain 2>/dev/null | head -1 | sed 's/^worktree //')"
-    if [[ -z "$main_repo" ]]; then
-      cd ~/claude-workspace-worktrees/sophia
-      return
-    fi
-    local target="${main_repo}-worktrees/sophia"
-    echo "Creating sophia worktree at $target ..."
-    git worktree add "$target" -b sophia 2>/dev/null \
-      || git worktree add "$target" sophia \
-      && cd "$target"
-  fi
-}
-ops() {
-  local path
-  path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/ops\)$/\1/p')"
-  if [[ -z "$path" ]]; then
-    path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/sophia-ops\)$/\1/p')"
-  fi
-  if [[ -n "$path" ]]; then
-    cd "$path"
-  else
-    local main_repo
-    main_repo="$(git worktree list --porcelain 2>/dev/null | head -1 | sed 's/^worktree //')"
-    if [[ -z "$main_repo" ]]; then
-      cd ~/claude-workspace-worktrees/sophia-ops
-      return
-    fi
-    local target="${main_repo}-worktrees/ops"
-    echo "Creating ops worktree at $target ..."
-    git worktree add "$target" -b ops 2>/dev/null \
-      || git worktree add "$target" ops \
-      && cd "$target"
-  fi
-}
-quick() {
-  local path
-  path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/quick\)$/\1/p')"
-  if [[ -z "$path" ]]; then
-    path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/sophia-quick\)$/\1/p')"
-  fi
-  if [[ -n "$path" ]]; then
-    cd "$path"
-  else
-    local main_repo
-    main_repo="$(git worktree list --porcelain 2>/dev/null | head -1 | sed 's/^worktree //')"
-    if [[ -z "$main_repo" ]]; then
-      cd ~/claude-workspace-worktrees/sophia-quick
-      return
-    fi
-    local target="${main_repo}-worktrees/quick"
-    echo "Creating quick worktree at $target ..."
-    git worktree add "$target" -b quick 2>/dev/null \
-      || git worktree add "$target" quick \
-      && cd "$target"
-  fi
-}
-overview() {
-  local path
-  path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/overview\)$/\1/p')"
-  if [[ -z "$path" ]]; then
-    path="$(git worktree list --porcelain 2>/dev/null | sed -n 's/^worktree \(.*\/sophia-overview\)$/\1/p')"
-  fi
-  if [[ -n "$path" ]]; then
-    cd "$path"
-  else
-    local main_repo
-    main_repo="$(git worktree list --porcelain 2>/dev/null | head -1 | sed 's/^worktree //')"
-    if [[ -z "$main_repo" ]]; then
-      cd ~/claude-workspace-worktrees/sophia-overview
-      return
-    fi
-    local target="${main_repo}-worktrees/overview"
-    echo "Creating overview worktree at $target ..."
-    git worktree add "$target" -b overview 2>/dev/null \
-      || git worktree add "$target" overview \
-      && cd "$target"
-  fi
-}
 
 alias vi='vim'
 alias be='bundle exec'
@@ -245,3 +160,40 @@ fi
 
 # RVM exectuble path for scripting, when available
 if [[ -s "$HOME/.rvm/bin" ]] ; then export PATH="$PATH:$HOME/.rvm/bin" ; fi
+# Go to this project's permanent worktree for a role. Never creates one:
+# init-project-sophia.sh sets up all four together, with their strategic state.
+_sophia_go() {
+  local role="$1" main_repo prefix name wt
+  main_repo="$(git worktree list --porcelain 2>/dev/null | sed -n '1s/^worktree //p')"
+  # Outside any git repo: go to the workspace's own worktrees
+  [[ -n "$main_repo" ]] || main_repo="$HOME/claude-workspace"
+
+  prefix="$(jq -r '.sophia.prefix // empty' "$main_repo/.claude/workspace-config.json" 2>/dev/null)"
+  if [[ -z "$prefix" ]]; then
+    if [[ "$main_repo" == "$HOME/claude-workspace" ]]; then
+      prefix="sophia"
+    else
+      prefix="$(basename "$main_repo")"
+    fi
+  fi
+
+  name="$prefix-$role"
+  # The workspace's orchestrator is plain "sophia"
+  [[ "$name" == "sophia-orchestrator" ]] && name="sophia"
+
+  wt="$(git -C "$main_repo" worktree list --porcelain 2>/dev/null \
+    | sed -n 's/^worktree //p' \
+    | awk -F/ -v n="$name" '$NF == n { print; exit }')"
+  if [[ -n "$wt" && -d "$wt" ]]; then
+    cd "$wt" || return 1
+  else
+    echo "No $name worktree in $main_repo." >&2
+    echo "To set up all four (it also adds files on main for you to commit):" >&2
+    echo "  ~/claude-workspace/scripts/init-project-sophia.sh \"$main_repo\" --prefix \"$prefix\"" >&2
+    return 1
+  fi
+}
+sophia()   { _sophia_go orchestrator; }
+ops()      { _sophia_go ops; }
+quick()    { _sophia_go quick; }
+overview() { _sophia_go overview; }
