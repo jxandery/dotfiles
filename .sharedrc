@@ -55,8 +55,6 @@ alias yehme='cd yehme'
 alias money='cd ~/projects/money-war-room/'
 alias workspace='cd ~/claude-workspace'
 alias worktrees='cd ~/claude-workspace-worktrees/'
-# run orchestrator flow when in a worktree
-alias orchestrate='cd ~/claude-workspace/scripts/orchestrate.sh'
 
 
 alias vi='vim'
@@ -193,7 +191,7 @@ _sophia_go() {
     return 1
   fi
 }
-sophia()   { _sophia_go orchestrator; }
+orchestrator() { _sophia_go orchestrator; }; sophia() { cd ~/claude-workspace-worktrees/sophia; }
 ops()      { _sophia_go ops; }
 quick()    { _sophia_go quick; }
 overview() { _sophia_go overview; }
