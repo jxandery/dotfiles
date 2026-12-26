@@ -37,12 +37,6 @@
 	singlekey = true
 [merge]
 	summary = true
-[merge "bundlelock"]
-	name = lock Gemfile
-	driver = bundle install
-[merge "bundle"]
-	name = bundle
-	driver = bundle
 [push]
 	default = tracking
 [rebase]
