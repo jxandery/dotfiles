@@ -1,4 +1,8 @@
-source ~/.bashrc
+# Other machines source .bashrc first: sourcing it last there puts older
+# git/node/python3/brew copies ahead on PATH. The work machine does it at the end.
+if [ ! -d ~/gc-orchestrator ]; then
+  source ~/.bashrc
+fi
 
 alias ltmate="tmate_ssh=tmate display -p '#{tmate_ssh}'"
 
@@ -31,9 +35,19 @@ export PATH="$HOME/.gem/bin:$PATH"
 
 export GOPATH=$HOME/go
 export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
-
 export GITHUB_TOKEN=$(gh auth token)
 
+alias my-changes='git diff develop...HEAD --name-status'
+
+# Work machine: source .bashrc after all the PATH lines so its PATH additions
+# (gc-orchestrator/bin, .sharedrc) survive the hardcoded PATH export above.
+if [ -d ~/gc-orchestrator ]; then
+  source ~/.bashrc
+fi
+
 # Claude workspace shell integration (temporal checks + ops banner on terminal open)
-source ~/claude-workspace/scripts/shell-integration.sh
+# Skipped on machines without the workspace
+if [ -f ~/claude-workspace/scripts/shell-integration.sh ]; then
+  source ~/claude-workspace/scripts/shell-integration.sh
+fi
 export CLAUDE_CODE_ENABLE_TODO_TOOLS=1
