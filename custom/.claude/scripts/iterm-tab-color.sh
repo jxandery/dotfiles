@@ -1,11 +1,16 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Set or reset iTerm2 tab color from Claude Code hooks.
 # Usage:
 #   iterm-tab-color.sh green       # task complete
 #   iterm-tab-color.sh amber       # needs approval
 #   iterm-tab-color.sh reset       # back to default
 
-LOG="/tmp/claude-tab-color.log"
+
+# Fixed PATH: a project's Claude Code settings can set PATH for hooks, which would let that
+# project put its own jq, ps or bash in front of the real ones. Only system and Homebrew folders.
+PATH=/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin; export PATH
+
+LOG=/dev/null   # debug trace off: a fixed /tmp name let a planted link redirect these appends (HSH I-610)
 
 find_tty() {
   local pid=$PPID
